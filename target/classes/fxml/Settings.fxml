@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.collections.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.financeapp.controllers.SettingsController">
+    <center>
+        <VBox spacing="20" alignment="CENTER" styleClass="main-area">
+            <Label text="Settings" fx:id="settingsLabel" styleClass="header-label" />
+            <TextField fx:id="usernameField" promptText="Username" styleClass="input-field" />
+            <ComboBox fx:id="currencySelector" promptText="Currency" styleClass="input-field">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="USD" />
+                        <String fx:value="EUR" />
+                        <String fx:value="GBP" />
+                    </FXCollections>
+                </items>
+            </ComboBox>
+            <CheckBox text="Enable Dark Mode" fx:id="darkModeToggle" />
+            <Button text="Change Password" fx:id="changePasswordButton" styleClass="primary-button" />
+            <Button text="Logout" fx:id="logoutButton" styleClass="primary-button" />
+        </VBox>
+    </center>
+</BorderPane> 

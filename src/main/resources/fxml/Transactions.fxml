@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.financeapp.controllers.TransactionsController">
+    <left>
+        <VBox spacing="15" alignment="TOP_CENTER" styleClass="sidebar">
+            <padding>
+                <Insets top="30" right="15" bottom="30" left="15"/>
+            </padding>
+            <Label text="FinanceApp" styleClass="app-title" />
+            <Region minHeight="30">
+                <VBox.margin>
+                    <Insets top="10" bottom="10" />
+                </VBox.margin>
+            </Region>
+            <Button text="Dashboard" fx:id="dashboardButton" styleClass="nav-button" />
+            <Button text="Transactions" fx:id="transactionsButton" styleClass="nav-button active-nav" />
+            <Button text="Budgets" fx:id="budgetsButton" styleClass="nav-button" />
+            <Button text="Goals" fx:id="goalsButton" styleClass="nav-button" />
+            <Button text="Add Expense" fx:id="addExpenseButton" styleClass="nav-button" />
+            <Button text="Settings" fx:id="settingsButton" styleClass="nav-button" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Button text="Logout" fx:id="logoutButton" styleClass="nav-button logout-button" />
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="20" styleClass="main-area">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT">
+                <Label text="All Transactions" styleClass="header-label" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="backButton" text="Back to Dashboard" styleClass="nav-button" />
+            </HBox>
+            
+            <!-- Filter Bar -->
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="filter-bar">
+                <padding>
+                    <Insets top="10" right="15" bottom="10" left="15"/>
+                </padding>
+                <TextField fx:id="searchField" promptText="Search transactions..." styleClass="search-field" HBox.hgrow="ALWAYS" />
+                <ComboBox fx:id="transactionTypeFilter" promptText="Type" styleClass="filter-combo" />
+                <ComboBox fx:id="categoryFilter" promptText="Category" styleClass="filter-combo" />
+                <DatePicker fx:id="dateFilter" promptText="Date" styleClass="filter-date" />
+            </HBox>
+            
+            <!-- Transactions List -->
+            <VBox styleClass="recent-transactions-section">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Transaction History" styleClass="section-header" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="Add Transaction" fx:id="addTransactionButton" styleClass="primary-button" />
+                </HBox>
+                <ListView fx:id="transactionsList" styleClass="transaction-list" />
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane> 

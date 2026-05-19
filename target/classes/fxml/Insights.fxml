@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.financeapp.controllers.InsightsController">
+    <center>
+        <VBox spacing="20" alignment="CENTER" styleClass="main-area">
+            <Label text="Insights" fx:id="insightsLabel" styleClass="header-label" />
+            <LineChart fx:id="expenseGrowthChart" title="Expense Growth Over Time">
+                <xAxis>
+                    <CategoryAxis label="Month" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Amount" />
+                </yAxis>
+            </LineChart>
+            <PieChart fx:id="categoryBreakdownChart" title="Category Breakdown" />
+        </VBox>
+    </center>
+</BorderPane> 

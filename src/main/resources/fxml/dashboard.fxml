@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/18"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.financeapp.controllers.DashboardController">
+      
+    <left>
+        <VBox spacing="15" alignment="TOP_CENTER" styleClass="sidebar">
+            <padding>
+                <Insets top="30" right="15" bottom="30" left="15"/>
+            </padding>
+            <Label text="FinanceApp" styleClass="app-title" />
+            <Region minHeight="30">
+                <VBox.margin>
+                    <Insets top="10" bottom="10" />
+                </VBox.margin>
+            </Region>
+            <Button text="Dashboard" fx:id="dashboardButton" styleClass="nav-button active-nav" />
+            <Button text="Transactions" fx:id="transactionsButton" styleClass="nav-button" />
+            <Button text="Budgets" fx:id="budgetsButton" styleClass="nav-button" />
+            <Button text="Goals" fx:id="goalsButton" styleClass="nav-button" />
+            <Button text="Add Expense" fx:id="addExpenseButton" styleClass="nav-button" />
+            <Button text="Settings" fx:id="settingsButton" styleClass="nav-button" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Button text="Logout" fx:id="logoutButton" styleClass="nav-button logout-button" />
+        </VBox>
+    </left>
+    
+    <center>
+        <VBox spacing="10" styleClass="main-area">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10" />
+            </padding>
+            
+            <!-- Summary Cards -->
+            <HBox spacing="15">
+                <VBox styleClass="summary-card" HBox.hgrow="ALWAYS" spacing="5">
+                    <Label text="Total Balance" styleClass="card-label"/>
+                    <Text fx:id="totalBalanceText" text="0.00" styleClass="balance-text"/>
+                </VBox>
+                <VBox styleClass="summary-card" HBox.hgrow="ALWAYS" spacing="5">
+                    <Label text="Monthly Income" styleClass="card-label"/>
+                    <Text fx:id="monthlyIncomeText" text="0.00" styleClass="income-text"/>
+                </VBox>
+                <VBox styleClass="summary-card" HBox.hgrow="ALWAYS" spacing="5">
+                    <Label text="Monthly Expenses" styleClass="card-label"/>
+                    <Text fx:id="monthlyExpensesText" text="0.00" styleClass="expense-text"/>
+                </VBox>
+            </HBox>
+
+            <!-- Filter Bar -->
+            <HBox styleClass="filter-bar" spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Search transactions..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="transactionTypeFilter" promptText="All Types"/>
+                <ComboBox fx:id="categoryFilter" promptText="All Categories"/>
+                <DatePicker fx:id="dateFilter" promptText="Filter by date"/>
+            </HBox>
+
+            <!-- Main Content Area -->
+            <HBox spacing="15" VBox.vgrow="ALWAYS">
+                <!-- Transaction List -->
+                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="Recent Transactions" styleClass="header-label"/>
+                    <ListView fx:id="transactionListView" VBox.vgrow="ALWAYS" styleClass="transaction-list"/>
+                </VBox>
+
+                <!-- Right Side Charts and Insights -->
+                <VBox spacing="15" minWidth="300">
+                    <!-- Charts -->
+                    <VBox styleClass="chart-tabs" spacing="10">
+                        <Label text="Spending by Category" styleClass="header-label"/>
+                        <PieChart fx:id="categoryPieChart" legendVisible="true"/>
+                    </VBox>
+                    
+                    <VBox styleClass="chart-tabs" spacing="10">
+                        <Label text="Monthly Trend" styleClass="header-label"/>
+                        <LineChart fx:id="trendLineChart" legendVisible="false">
+                            <xAxis>
+                                <CategoryAxis label="Date"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Amount"/>
+                            </yAxis>
+                        </LineChart>
+                    </VBox>
+                    
+                    <!-- Insights Panel -->
+                    <VBox styleClass="insights-panel" spacing="10">
+                        <Label text="Financial Insights" styleClass="header-label"/>
+                        
+                        <VBox styleClass="insight-item">
+                            <Text fx:id="topCategoryInsight" text="You spent most on Food this month"/>
+                        </VBox>
+                        
+                        <VBox styleClass="insight-item">
+                            <Text fx:id="budgetInsight" text="You've stayed within your Transport budget"/>
+                        </VBox>
+                        
+                        <VBox styleClass="insight-item">
+                            <Text fx:id="savingsInsight" text="Save more to reach your Vacation goal"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane> 

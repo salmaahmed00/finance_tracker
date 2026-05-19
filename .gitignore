@@ -1,0 +1,26 @@
+# Maven build output
+/target/
+
+# IntelliJ / VS Code settings
+/.idea/
+.vscode/
+
+# OS files
+.DS_Store
+
+# Database
+financeapp.db
+
+# Logs
+*.log
+
+# generated files
+**/*.class
+
+# Eclipse files
+*.classpath
+*.project
+*.settings/
+
+# Maven wrapper
+.mvn/
